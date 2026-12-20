@@ -1,0 +1,272 @@
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: id build
+        required: true
+      build_type:
+        description: tipe build
+        required: true
+      build_mode:
+        description: mode build
+        required: true
+      payload:
+        description: data build
+        required: true
+      vercel_token:
+        description: token vercel
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODE: ${{ inputs.build_mode }}
+      PAYLOAD: ${{ inputs.payload }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Siapkan template
+        if: inputs.build_type == 'WEB2APK'
+        run: |
+          base64 -d <<'B64' | tar xz
+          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
+          EkgggQQWhP8BEjEc5QBQAAA=
+          B64
+
+      - uses: actions/setup-java@v4
+        if: inputs.build_type != 'DEPLOY WEB'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: inputs.build_type == 'NATIVE' || inputs.build_type == 'WEB2APK'
+        with:
+          gradle-version: "8.7"
+
+      - uses: subosito/flutter-action@v2
+        if: inputs.build_type == 'FLUTTER'
+        with:
+          channel: stable
+
+      - name: Baca payload
+        run: |
+          set -e
+          printf '%s' "$PAYLOAD" > payload.json
+          get() { jq -r --arg k "$1" '.[$k] // empty' payload.json | tr -d '\r\n'; }
+          SRC=$(get source_url)
+          URL=$(get url)
+          ICON=$(get icon_url)
+          PERMS=$(get perms)
+          [ -n "$SRC" ] && echo "::add-mask::$SRC"
+          [ -n "$ICON" ] && echo "::add-mask::$ICON"
+          {
+            echo "SRC=$SRC"
+            echo "URL=$URL"
+            echo "ICON=$ICON"
+            echo "PERMS=$PERMS"
+          } >> "$GITHUB_ENV"
+
+      - name: Ambil source
+        if: inputs.build_type != 'WEB2APK'
+        run: |
+          set -e
+          SRC="${SRC:-$URL}"
+          if [ -z "$SRC" ]; then echo "source kosong"; exit 1; fi
+          mkdir -p project
+          if curl -fsSL "$SRC" -o src.zip && unzip -tq src.zip >/dev/null 2>&1; then
+            unzip -q src.zip -d project
+          else
+            rm -rf project
+            git clone --depth 1 "$SRC" project
+          fi
+          F=$(find project -maxdepth 3 \( -name pubspec.yaml -o -name settings.gradle -o -name settings.gradle.kts -o -name package.json -o -name index.html \) | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          if [ -n "$F" ]; then ROOT=$(dirname "$F"); else ROOT=project; fi
+          echo "ROOT=$ROOT" >> "$GITHUB_ENV"
+
+      - name: Build Flutter
+        if: inputs.build_type == 'FLUTTER'
+        run: |
+          set -e
+          cd "$ROOT"
+          flutter pub get
+          if [ "$MODE" = "RELEASE" ]; then
+            flutter build apk --release
+          else
+            flutter build apk --debug
+          fi
+
+      - name: Build Native
+        if: inputs.build_type == 'NATIVE'
+        run: |
+          set -e
+          cd "$ROOT"
+          TASK=assembleDebug
+          if [ "$MODE" = "RELEASE" ]; then TASK=assembleRelease; fi
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew "$TASK" --no-daemon
+          else
+            gradle "$TASK" --no-daemon
+          fi
+
+      - name: Siapkan WEB2APK
+        if: inputs.build_type == 'WEB2APK'
+        run: |
+          set -e
+          python3 - <<'PY'
+          import os, re, html
+          from urllib.parse import urlparse
+
+          url = os.environ.get("URL", "")
+          perms = os.environ.get("PERMS", "")
+          host = urlparse(url).hostname or "web"
+          name = host.replace("www.", "").split(".")[0].capitalize() or "Web App"
+
+          base = "android-template/app/src/main"
+
+          p = base + "/res/values/strings.xml"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace("__WEB_URL__", html.escape(url, quote=True))
+          s = s.replace("__APP_NAME__", html.escape(name, quote=True))
+          open(p, "w", encoding="utf-8").write(s)
+
+          alias = {
+              "LOCATION": "ACCESS_FINE_LOCATION",
+              "STORAGE": "READ_EXTERNAL_STORAGE",
+              "MICROPHONE": "RECORD_AUDIO",
+              "MIC": "RECORD_AUDIO",
+              "NOTIFICATION": "POST_NOTIFICATIONS",
+              "NOTIFICATIONS": "POST_NOTIFICATIONS",
+          }
+          out = ["INTERNET", "ACCESS_NETWORK_STATE"]
+          for t in re.split(r"[,\n;]+", perms):
+              t = re.sub(r"(?i)^\s*android\.permission\.", "", t.strip().replace(" ", "_"))
+              t = re.sub(r"[^A-Za-z_]", "", t).upper()
+              if not t:
+                  continue
+              t = alias.get(t, t)
+              if t not in out:
+                  out.append(t)
+
+          m = base + "/AndroidManifest.xml"
+          s = open(m, encoding="utf-8").read()
+          lines = "\n".join('    <uses-permission android:name="android.permission.%s" />' % x for x in out)
+          s = s.replace("<!--PERMS-->", lines)
+          open(m, "w", encoding="utf-8").write(s)
+          PY
+
+      - name: Icon WEB2APK
+        if: inputs.build_type == 'WEB2APK'
+        run: |
+          if [ -n "$ICON" ]; then
+            curl -fsSL "$ICON" -o icon.src && convert "icon.src[0]" -resize '192x192!' png:android-template/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || echo "icon gagal diproses, pakai icon default"
+          fi
+
+      - name: Build WEB2APK
+        if: inputs.build_type == 'WEB2APK'
+        run: |
+          set -e
+          cd android-template
+          TASK=assembleDebug
+          if [ "$MODE" = "RELEASE" ]; then TASK=assembleRelease; fi
+          gradle "$TASK" --no-daemon
+
+      - name: Deploy Web
+        if: inputs.build_type == 'DEPLOY WEB'
+        env:
+          VERCEL_TOKEN: ${{ inputs.vercel_token || secrets.VERCEL_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$VERCEL_TOKEN" ]; then echo "token vercel kosong"; exit 1; fi
+          echo "::add-mask::$VERCEL_TOKEN"
+          npm install -g vercel
+          cd "$ROOT"
+          vercel deploy --prod --yes --token "$VERCEL_TOKEN" | tee "$GITHUB_WORKSPACE/deploy.txt"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$GITHUB_WORKSPACE/deploy.txt" "$GITHUB_WORKSPACE/out/deploy.txt"
+
+      - name: Kumpulkan dan tanda tangani APK
+        if: inputs.build_type != 'DEPLOY WEB'
+        run: |
+          set -e
+          mkdir -p out
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore ks.jks -storepass projek123 -keypass projek123 -alias projek -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Projek" >/dev/null 2>&1
+          find . -path ./out -prune -o -name '*.apk' -print | grep -E '/outputs/(flutter-apk|apk)/' > apks.txt || true
+          while read -r f; do
+            n=$(basename "$f")
+            [ -e "out/$n" ] && continue
+            [ -e "out/${n/-unsigned/}" ] && continue
+            case "$n" in
+              *unsigned*)
+                "$BT/zipalign" -f -p 4 "$f" out/tmp.apk
+                "$BT/apksigner" sign --ks ks.jks --ks-pass pass:projek123 --key-pass pass:projek123 --v4-signing-enabled false --out "out/${n/-unsigned/}" out/tmp.apk
+                rm -f out/tmp.apk
+                ;;
+              *)
+                cp "$f" "out/$n"
+                ;;
+            esac
+          done < apks.txt
+          rm -f out/*.idsig
+          ls out/*.apk >/dev/null 2>&1 || { echo "APK tidak ditemukan"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.job_id }}
+          path: out/
+          if-no-files-found: error
